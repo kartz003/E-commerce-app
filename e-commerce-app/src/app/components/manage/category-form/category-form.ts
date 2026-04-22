@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { Category } from '../../../services/category';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-category-form',
@@ -16,6 +17,7 @@ export class CategoryForm {
   categoryService = inject(Category);
   router = inject(Router);
   route = inject(ActivatedRoute);
+  cdr = inject(ChangeDetectorRef);
   isEdit = false;
   id!: string;
 
@@ -25,6 +27,7 @@ export class CategoryForm {
       this.isEdit = true;
       this.categoryService.getCategoryById(this.id).subscribe((result:any) => {
         this.name = result.name;
+        this.cdr.detectChanges();
       });
     }
   }

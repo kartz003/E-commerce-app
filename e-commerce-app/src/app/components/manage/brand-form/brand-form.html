@@ -1,0 +1,18 @@
+<div class="flex flex-col items-center px-40 mt-10">
+    @if(isEdit){<h1 class="text-xl">Update Brand</h1>}@else{<h1 class="text-xl">Add New Brand</h1>}
+    <form class="w-96 shadow-sm p-4">
+        <div class="flex flex-wrap">
+            <mat-form-field class="w-full" floatLabel="always">
+                <mat-label>Name</mat-label>
+                <input matInput type="text" placeholder="enter brand name" [(ngModel)]="name" name="name" />
+            </mat-form-field>
+        </div>
+        <div class="flex justify-center">
+            @if(isEdit){
+                <button mat-raised-button color="primary" [disabled]="!name" (click)="updateBrand()">Update</button>
+            }@else{
+                <button mat-raised-button color="primary" [disabled]="!name" (click)="addBrand()">Add</button>
+            }
+        </div>
+    </form>
+</div>
